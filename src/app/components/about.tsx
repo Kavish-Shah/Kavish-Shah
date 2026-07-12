@@ -7,7 +7,7 @@ export default function About() {
 
         <p> 
             Hello! My name is Kavish Shah, and I am a sophomore at the UCLA Samueli School of Engineering studying
-            <Link href="https://www.ee.ucla.edu/" target="_blank" className="text-sky-300 font-bold hover:text-purple-300"> electrical engineering </Link>.
+            <Link href="https://www.ee.ucla.edu/" target="_blank" className="text-sky-300 font-bold hover:text-purple-300"> electrical engineering</Link>.
             While much of my early experience came from developing full stack software and web applications, my time in college has given me the chance to really 
             explore the hardware side of technology.
         </p>
