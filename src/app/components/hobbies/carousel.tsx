@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 
 export default function CarouselComponent() {
   const slides = [
@@ -45,24 +46,38 @@ export default function CarouselComponent() {
         <div className="relative rounded-box overflow-hidden w-full z-10">
           {/* Slide container */}
           <div className="relative w-full min-h-[30vh] sm:min-h-[80vh]">
-            {slidePairs.map((pair, index) => (
-              <div
-                key={index}
-                className={`absolute inset-0 flex items-center justify-center gap-4 transition-opacity duration-500 ease-in-out ${
-                  currentPair === index ? "opacity-100 z-10" : "opacity-0 z-0"
-                }`}
-              >
-                {pair.map((slide) => (
-                  <div key={slide.id} className="w-1/2 flex justify-center items-center first:pl-8 last:pr-8 md:first:pl-12 md:last:pr-12">
-                    <img
-                      src={slide.src}
-                      alt={`Slide ${slide.id}`}
-                      className="h-auto w-auto max-h-[80vh] object-contain rounded-xl"
-                    />
-                  </div>
-                ))}
-              </div>
-            ))}
+            {slidePairs.map((pair, index) => {
+              // Only render the active slide pair and its immediate neighbors to prevent loading all 12 large images at once
+              const isNear =
+                index === currentPair ||
+                index === (currentPair - 1 + slidePairs.length) % slidePairs.length ||
+                index === (currentPair + 1) % slidePairs.length;
+
+              if (!isNear) return null;
+
+              return (
+                <div
+                  key={index}
+                  className={`absolute inset-0 flex items-center justify-center gap-4 transition-opacity duration-500 ease-in-out ${
+                    currentPair === index ? "opacity-100 z-10" : "opacity-0 z-0"
+                  }`}
+                >
+                  {pair.map((slide) => (
+                    <div key={slide.id} className="w-1/2 flex justify-center items-center first:pl-8 last:pr-8 md:first:pl-12 md:last:pr-12">
+                      <Image
+                        src={slide.src}
+                        alt={`Slide ${slide.id}`}
+                        width={1200}
+                        height={800}
+                        sizes="(max-width: 768px) 50vw, (max-width: 1200px) 40vw, 450px"
+                        className="h-auto w-auto max-h-[80vh] object-contain rounded-xl"
+                        priority={currentPair === index}
+                      />
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
           </div>
 
           {/* Navigation buttons — inside the image frame */}

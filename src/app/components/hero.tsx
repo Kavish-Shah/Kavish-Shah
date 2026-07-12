@@ -11,17 +11,18 @@ export function Hero() {
                 <h1 className="text-gray-200 text-5xl md:text-6xl mb-4 font-league_spartan font-bold text-center md:text-left hover:text-sky-300">
                     Kavish Shah
                 </h1>
-                <h2 className="text-xl md:text-2xl text-gray-200 font-quicksand text-center md:text-left hover:text-sky-300"> Bioengineering Undergraduate at UCLA</h2>
+                <h2 className="text-xl md:text-2xl text-gray-200 font-quicksand text-center md:text-left hover:text-sky-300"> Electrical Engineering Undergraduate at UCLA</h2>
             </div>
             <div className="px-4 sm:px-6 md:px-0 w-full">
-            <div className="max-w-screen-sm mx-auto flex flex-row items-center justify-between gap-6 sm:gap-[3em] overflow-visible mb-5 sm:mb-16 lg:mb-20">
+            <div className="max-w-screen-sm mx-auto flex flex-row items-center justify-center gap-10 sm:gap-[5em] overflow-visible mb-5 sm:mb-16 lg:mb-20">
                 {/* Profile Photo */}
                 <Image
-                    src="/pfp.jpeg"
+                    src="/zoomed in pfp.jpeg"
                     alt="Picture of the Author"
                     width={200}
                     height={200}
-                    className="rounded-full flex-shrink-0"
+                    className="w-[200px] h-[200px] aspect-square rounded-full flex-shrink-0 object-cover object-[47%_50%]"
+                    priority
                  />
 
                 {/* Menu wrapper */}

@@ -9,7 +9,7 @@ export function MiniHeader() {
 
     const MiniHeaderItems = [
         { id: "about", label: "ABOUT"},
-        {id: "experience", label: "EXPERIENCE"},
+        {id: "experiences", label: "EXPERIENCE"},
         {id: "projects", label: "PROJECTS"}
     ];
 

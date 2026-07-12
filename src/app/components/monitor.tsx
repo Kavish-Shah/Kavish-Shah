@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 // initializes each section while matching the ids
-const sections = ["about", "experience", "projects"];
+const sections = ["about", "experiences", "projects"];
 
 export function useActiveSection() {
     // creates a state with about as the default - we call setActive to change it

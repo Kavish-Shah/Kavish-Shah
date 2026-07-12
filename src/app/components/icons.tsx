@@ -26,7 +26,7 @@ export default function SocialIcons() {
       </Link>
       {/* Resume */}
       <Link
-        href="https://www.linkedin.com/in/kavish--shah/"
+        href="/Kavish_Shah_Electrical_Engineering_Resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
       >
