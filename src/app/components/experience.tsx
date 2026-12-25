@@ -13,34 +13,36 @@ export default function Experience() {
       {/* Featured / Engineering & Leadership Roles */}
       <div className="w-full flex flex-col gap-4">
         <Box
-          period="June 2026 – Present"
+          period="June 2026 - Sep 2026"
           role="Asset Systems Engineering Intern"
           company="Irvine Ranch Water District"
           companyLink="https://www.irwd.com"
-          description="Created maintenance schedules for 50+ assets, cleaned up the EAM database to improve data access, and built Power BI dashboards from field testing measurements."
+          description="Improved equipment reliability across 90+ mechanical assets through maintenance procedures, control panel troubleshooting, and asset health dashboards."
           bullets={[
-            "Created preventive maintenance schedules and job plans for 50+ new and refurbished assets using manufacturer specs.",
-            "Reorganized the Enterprise Asset Management (EAM) database and standardized document hierarchies, cutting file search times by 15%.",
-            "Conducted field visits and equipment witness tests, building Power BI and Excel dashboards to track day-to-day performance."
+            "Created preventative maintenance procedures for pump stations and motor control systems, increasing equipment uptime and reliability across 90+ newly commissioned and legacy mechanical assets.",
+            "Executed hardware failure analysis and troubleshot PLC/PC control panels using Structured Text (ST) and Ladder Logic to clear 5 critical sludge system faults.",
+            "Built interactive Power BI and Excel dashboards to track asset health, identifying bottlenecks in ~200 work order completions.",
+            "Audited the IBM Maximo EAM and SCADA database, standardizing operational hierarchies to improve tracking reliability.",
+            "Maintained technical design documentation and O&M manuals, reducing Biosolids maintenance turnaround times by 15%."
           ]}
-          technologies={["Asset Management", "EAM Database", "Power BI", "Excel", "Preventive Maintenance"]}
+          technologies={["Preventative Maintenance", "Failure Analysis", "PLC", "Structured Text", "Ladder Logic", "IBM Maximo", "SCADA", "Power BI", "Excel"]}
           logo="/irwd-new-logo.jpg"
           cleanLogo={true}
         />
 
         <Box
           period="Feb 2026 - Present"
-          role="Undergraduate Researcher"
-          company="VAST Lab, UCLA Electrical Engineering"
-          companyLink="https://vast.cs.ucla.edu/"
-          description="Investigating machine learning approaches to accelerate Boolean Satisfiability (SAT) solving processes at UCLA's VAST Lab."
+          role="Robotics & Machine Learning Researcher"
+          company="WING Lab, UCLA Electrical Engineering"
+          companyLink="https://metro.cs.ucla.edu/"
+          description="Researching how Vision-Language-Action robot policies hide joint wear, and building an edge-AI observer to track joint angles."
           bullets={[
-            "Investigating machine learning approaches to accelerate Boolean Satisfiability (SAT) solving processes.",
-            "Benchmarked machine learning-enhanced solvers against traditional heuristic algorithms, creating Python scripts to parse performance data and identify computational bottlenecks.",
-            "Focusing on foundational research and algorithmic integration required to optimize standard SAT solver performance."
+            "Engineered an edge-AI observer using a Raspberry Pi and Coral TPU to track joint angles at 30+ fps with <0.5° precision.",
+            "Investigating how Vision-Language-Action policies mask joint wear, simulating 8° of hidden deterioration before failure.",
+            "Fine-tuned MolmoAct2 models and wrote Python fault-injection wrappers to benchmark 300+ simulation episodes exposing critical blind spots in proprioceptive sensors."
           ]}
-          technologies={["Python", "Machine Learning", "SAT Solvers", "Algorithmic Integration", "Data Analysis"]}
-          logo="/VastLab.png"
+          technologies={["Python", "Vision-Language-Action Models", "MolmoAct2", "Edge AI", "Raspberry Pi", "Coral TPU", "Robotics Simulation"]}
+          logo="/winglab-logo.png"
         />
 
         <Box
@@ -48,12 +50,13 @@ export default function Experience() {
           role="Director of Recruitment"
           company="Bruin Strategy Network"
           companyLink="https://www.bruinstrategy.org/"
-          description="Directing recruitment cycles for 400+ prospective candidates through a <3% acceptance rate and leading consulting engagements with Fortune 500 clients."
+          description="Leading consulting engagements with Fortune 500 med-tech clients, directing recruitment for 400+ prospective candidates, and building a custom Applicant Tracking System."
           bullets={[
-            "Led consulting engagements with Fortune 500 med-tech clients, worked with Dexcom, delivering strategic recommendations on AI diagnostic market entry, global regulatory policies, and FDA guidelines.",
-            "Recruited through a <3% acceptance rate and will direct the upcoming recruitment cycle for 400+ prospective candidates, managing a rigorous 3-week pipeline of resume screenings and multi-stage case interviews."
+            "Led consulting engagements with Fortune 500 med-tech clients, including Dexcom, delivering strategic recommendations on AI diagnostic market entry, global regulatory policies, and FDA guidelines.",
+            "Architected a custom Applicant Tracking System from the ground up, reducing applicant processing time by 50%.",
+            "Recruited through a <3% acceptance rate and will direct the upcoming recruitment cycle for 400+ prospective candidates."
           ]}
-          technologies={["Strategic Consulting", "Market Entry", "Recruitment Operations", "Leadership", "FDA Guidelines"]}
+          technologies={["Strategic Consulting", "Market Entry", "FDA Guidelines", "Applicant Tracking System", "Recruitment Operations", "Leadership"]}
           logo="/Bruinstratnewlogo.png"
           secondaryLogo="/dexcom_logo.jpeg"
         />
@@ -63,13 +66,13 @@ export default function Experience() {
           role="FullStack Developer Intern"
           company="AvantGarde Ventures"
           companyLink="https://www.bizprofile.net/ca/lake-forest/avant-garde-ventures-inc"
-          description="Engineered ground-up enterprise resource tracking software, boosting workflow efficiency by 30% for a 5-person team."
+          description="Engineered a full-stack web app for real-time inventory and resource tracking, increasing client workflow efficiency by 30%."
           bullets={[
-            "Engineered a ground-up enterprise resource tracking software utilizing Microsoft Azure, Next.js, Supabase, and Tailwind CSS, serving as the lead developer to support corporate clients.",
-            "Developed responsive interfaces and backend systems in a virtual environment, increasing workflow efficiency by 30%.",
-            "Applied capability modeling and Git collaboration to streamline project development lifecycles across a 5-person team."
+            "Increased client workflow efficiency by 30% by engineering a full-stack web app (Azure, Next.js, Supabase, Tailwind) for real-time inventory and resource tracking.",
+            "Designed an intuitive front-end and secure backend architecture, allowing the platform to scale across diverse industries.",
+            "Streamlined project lifecycles and version control across a 5-person development team using Git and capability modeling."
           ]}
-          technologies={["Capability Modelling", "Tailwind CSS", "TypeScript", "Next.js", "Supabase", "Tanstack Router"]}
+          technologies={["Azure", "Next.js", "Supabase", "Tailwind CSS", "Git", "Capability Modeling"]}
           logo="/avantgardeventures_logo.jpeg"
         />
 

@@ -46,9 +46,9 @@ export default function Box({ role, company, companyLink, period, description, t
     const IconComponent = icon && iconMap[icon] ? iconMap[icon] : Briefcase;
 
     return (
-        <div className="w-full flex flex-col md:flex-row items-start gap-4 p-4 rounded-2xl bg-black/40 md:bg-transparent md:hover:bg-black/40 hover:backdrop-blur-lg hover:backdrop-saturate-150 hover:shadow-[0_0_10px_theme(colors.cyan.300/15)] border border-transparent transition-all duration-300 group">
-            {/* Column 1: Timeline dot & vertical connector line (hidden on mobile, visible on desktop/tablet) */}
-            <div className="hidden md:flex md:w-6 flex-shrink-0 flex-col items-center self-stretch">
+        <div className="w-full flex flex-col xl:flex-row items-start gap-4 p-4 rounded-2xl bg-black/40 md:bg-transparent md:hover:bg-black/40 hover:backdrop-blur-lg hover:backdrop-saturate-150 hover:shadow-[0_0_10px_theme(colors.cyan.300/15)] border border-transparent transition-all duration-300 group">
+            {/* Column 1: Timeline dot & vertical connector line (hidden while the card is stacked, visible from xl up) */}
+            <div className="hidden xl:flex xl:w-6 flex-shrink-0 flex-col items-center self-stretch">
                 <div className="relative flex flex-col items-center h-full">
                     {/* The Dot */}
                     <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 mt-2 shadow-[0_0_8px_theme(colors.cyan.400)] group-hover:bg-purple-400 group-hover:shadow-[0_0_8px_theme(colors.purple.400)] transition-all duration-300 flex-shrink-0" />
@@ -57,8 +57,8 @@ export default function Box({ role, company, companyLink, period, description, t
                 </div>
             </div>
 
-            {/* Column 2: Logo Card (width w-full on mobile, w-40 on desktop/tablet) */}
-            <div className="flex-none w-full md:w-40 flex flex-col gap-2">
+            {/* Column 2: Logo Card (full width while stacked, w-40 from xl up) */}
+            <div className="flex-none w-full xl:w-40 flex flex-col gap-2">
                 <div className={`relative w-full rounded-xl transition-all duration-300 overflow-hidden flex items-center justify-center text-cyan-400 group-hover:text-purple-300 shadow-[0_0_15px_rgba(6,182,212,0.05)] ${
                     logo 
                         ? cleanLogo 
@@ -72,7 +72,7 @@ export default function Box({ role, company, companyLink, period, description, t
                             alt={`${company} logo`}
                             fill
                             className={cleanLogo ? "object-cover" : "object-contain"}
-                            sizes="(max-width: 768px) 100vw, 160px"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1279px) 40vw, 160px"
                         />
                     ) : (
                         <IconComponent className="w-8 h-8" />
@@ -81,7 +81,7 @@ export default function Box({ role, company, companyLink, period, description, t
 
                 {/* Secondary Logo (e.g. Dexcom logo under Bruin Strategy) */}
                 {secondaryLogo && (
-                    <div className="flex flex-col items-center md:items-start gap-1">
+                    <div className="flex flex-col items-center xl:items-start gap-1">
                         <span className="text-[9px] uppercase tracking-wider text-gray-500 font-bold font-quicksand">Clients</span>
                         <div className="relative h-12 w-12 bg-white rounded border border-cyan-800/20 overflow-hidden flex items-center justify-center">
                             <Image 

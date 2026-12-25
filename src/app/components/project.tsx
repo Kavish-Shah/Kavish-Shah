@@ -20,6 +20,23 @@ export default function Project() {
 
     const softwareProjects: ProjectData[] = [
         {
+            title: "Bruin Strategy Network Applicant Tracking System",
+            description: "Built a full-stack recruitment platform that has handled 800+ applicants over 2 recruitment cycles, cutting processing time by 50%.",
+            bullets: [
+                "Built role-based admin and grader accounts with real-time syncing across written reviews, coffee chats, group interviews, and offers.",
+                "Engineered a dual-grader assignment algorithm that balances workloads and varies grader pairs.",
+                "Developed a bias calibration model that adjusts for harsh and lenient graders by comparing scores on the same applicants.",
+                "Automated application intake, event attendance, and interview scheduling through Google Forms integrations."
+            ],
+            technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
+            images: [
+                "/bsn-ats-dashboard.png",
+                "/bsn-ats-grading.png",
+                "/bsn-ats-analytics.png",
+                "/bsn-ats-database.png"
+            ]
+        },
+        {
             title: "Personal Portfolio Website",
             link: "https://github.com/Kavish-Shah/Kavish-Shah",
             description: "Designed and built this responsive developer portfolio website, featuring interactive widgets, bento layouts, and modern glassmorphic designs.",
@@ -59,13 +76,14 @@ export default function Project() {
     const hardwareProjects: ProjectData[] = [
         {
             title: "BMES Pulse Oximeter",
-            description: "Designed and fabricated a prototype pulse oximeter for real-time digital monitoring of heart rate and oxygen saturation.",
+            description: "Designed and fabricated a pulse oximeter, from KiCAD schematics and signal filtering to embedded software and a 3D-printed enclosure.",
             bullets: [
-                "Designed and fabricated a breadboard prototype pulse oximeter utilizing C++ for embedded systems programming and Arduino microcontrollers.",
-                "Executed complex analog circuit design to integrate infrared and red optical sensors, filtering and amplifying signals to monitor metrics within 5% precision.",
-                "Applied digital signal processing (DSP) techniques in C++ to filter ambient light and motion noise from photoplethysmogram (PPG) waveforms, stabilizing outputs."
+                "Designed and fabricated a pulse oximeter, utilizing C++ for embedded software, firmware, and Arduino for data processing.",
+                "Executed complex KiCAD electrical schematics with an op-amp transimpedance amplifier and low-pass filter to strip noise.",
+                "Employed rapid prototyping for a custom 3D-printed CAD enclosure featuring a print-in-place hinge and power port cutouts.",
+                "Applied digital signal processing techniques to filter waveform noise, testing RF/digital hardware within 5% precision."
             ],
-            technologies: ["C++", "Arduino", "Embedded Systems", "Circuit Design", "Signal Processing"],
+            technologies: ["C++", "Arduino", "KiCAD", "Circuit Design", "Signal Processing", "CAD", "3D Printing"],
             images: [
                 "/BMES Front Image.png",
                 "/BMES Output.png",
@@ -78,13 +96,14 @@ export default function Project() {
         },
         {
             title: "Creative Labs Oscillating Fan & PCB",
-            description: "Developed control circuitry and custom printed circuit boards (PCBs) for an oscillating desktop fan with temperature-triggered modes.",
+            description: "Developed the controls, firmware, and custom PCBs for an oscillating fan with programmable modes and temperature triggers.",
             bullets: [
-                "Developed the control circuitry for an oscillating fan with multiple speed modes and a custom two-button tactile user interface.",
-                "Handled the complete electrical design workflow, from initial breadboard prototyping and circuit validation to custom KiCad PCB layout.",
-                "Designed and assembled custom KiCad PCBs with optimal trace routing, soldering surface mount (SMD) components, and assisted with 3D-printing the mechanical enclosures."
+                "Developed robust controls and firmware for an oscillating fan featuring multiple programmable modes of operation.",
+                "Programmed a responsive two-button user interface for setting custom temperature triggers to actively control fan speed.",
+                "Handled the comprehensive electrical design from initial breadboarding and manual soldering to custom KiCAD PCBAs.",
+                "Assisted with the precision 3D printing of mechanical CAD enclosures to securely house physical electrical components."
             ],
-            technologies: ["KiCAD", "PCB Design", "Soldering", "Circuit Design", "3D Printing"],
+            technologies: ["Firmware", "KiCAD", "PCB Design", "Soldering", "Circuit Design", "3D Printing"],
             images: [
                 "/Creative labs Front.jpeg",
                 "/Creative Labs Deconstructed.jpeg",
@@ -94,14 +113,48 @@ export default function Project() {
             ]
         },
         {
-            title: "DryPOD (Ideahacks)",
-            description: "Engineered an IoT-enabled smart moisture-sensing storage pod to prevent humidity damage in medical and electronic devices.",
+            title: "Autonomous Rover & Claw",
+            description: "Designed and built an autonomous rover with a claw for UCLA's Engineering 1AR design course.",
             bullets: [
-                "Co-developed a smart storage pod prototype featuring real-time environmental telemetry (relative humidity, temperature, pressure).",
-                "Integrated ESP32 microcontrollers with custom sensor breakout boards to upload readings to a real-time web dashboard.",
-                "Designed active humidity mitigation circuits consisting of miniature exhaust systems and desiccant regeneration modules."
+                "Designed the rover to drive a straightaway, avoid obstacles, locate a target object, and move it to a set location without a driver.",
+                "Took the design from SolidWorks CAD to a physical build using laser-cut and 3D-printed parts.",
+                "Combined Arduino programming in C++ with motor, servo, and sensor wiring to bring the mechanical, electrical, and software sides together.",
+                "Followed the full engineering design process, from a practice rover and preliminary design review to a final obstacle-course competition."
             ],
-            technologies: ["ESP32", "IoT", "Circuit Design", "SolidWorks", "Sensor Integration", "Embedded C++"],
+            technologies: ["Arduino", "C++", "SolidWorks", "3D Printing", "Laser Cutting", "Sensor Integration"],
+            images: [
+                "/rover-wiring.jpg",
+                "/rover-motor-driver.jpg",
+                "/rover-workspace.jpg"
+            ]
+        },
+        {
+            title: "Smart Plant Watering System",
+            description: "Built a smart watering system that tracks soil moisture and lets us water houseplants from anywhere, so they stay healthy even while the family is traveling.",
+            bullets: [
+                "Set up a Raspberry Pi as the central hub running an MQTT broker, with a Pico W that reads soil moisture and controls a relay and water pump.",
+                "Built a Next.js and Neon dashboard, deployed on Vercel, to water the plants remotely.",
+                "Debugged across hardware, firmware, networking, and deployment by isolating one variable at a time, including a router that had reassigned the Pi's IP address and a relay that only released once its pin was switched from output back to input."
+            ],
+            technologies: ["Raspberry Pi", "Pico W", "MQTT", "Soil Moisture Sensing", "Next.js", "Neon", "Vercel"],
+            images: [
+                "/garden-main.jpg",
+                "/garden-deconstructed.jpg",
+                "/garden-ui.jpg",
+                "/garden-video.mp4",
+                "/garden-final.jpg"
+            ]
+        },
+        {
+            title: "DryPOD (Ideahacks)",
+            description: "Prototyped an IoT laundry monitoring system that sends real-time status to a progressive web app and triggers a physical alert.",
+            bullets: [
+                "Prototyped an IoT laundry monitoring system integrating an ESP32 microcontroller, accelerometers, and sensors.",
+                "Resolved critical voltage regulation by managing 3.3V and 5V power rails with LDO regulators for the ESP and successfully mapping I2C communication lines within a limited 36-hour timeframe.",
+                "Transmitted real-time operational status and device security telemetry over Wi-Fi directly to a progressive web app.",
+                "Designed a 3D-printed mechanical enclosure using AutoCAD and wired an audio amplifier, potentiometer, and speaker to trigger a physical alert system."
+            ],
+            technologies: ["ESP32", "IoT", "I2C", "Voltage Regulation", "Sensor Integration", "AutoCAD", "3D Printing"],
             images: [
                 "/Drypod Finished.jpeg",
                 "/DryPod Overall Photo.jpeg",

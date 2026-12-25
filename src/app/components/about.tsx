@@ -13,11 +13,10 @@ export default function About() {
         </p>
 
         <p> I have had a great time exploring these interests through different groups on campus. 
-            Currently, I am interning as an Asset Systems Engineer at 
-            <Link href="https://www.irwd.com/" target="_blank" className="text-sky-300 font-bold hover:text-purple-300"> IRWD</Link>, doing machine learning research at the 
-            <Link href="https://vast.cs.ucla.edu/" target="_blank" className="text-sky-300 font-bold hover:text-purple-300"> VAST Lab </Link> 
-            and helping build medical devices with the 
-            <Link href="https://bmes.seas.ucla.edu/" target="_blank" className="text-sky-300 font-bold hover:text-purple-300"> Biomedical Engineering Society</Link>.
+            Last summer, I interned as an Asset Systems Engineer at 
+            <Link href="https://www.irwd.com/" target="_blank" className="text-sky-300 font-bold hover:text-purple-300"> IRWD</Link>. Currently, I am doing robotics and machine learning research at the 
+            <Link href="https://metro.cs.ucla.edu/" target="_blank" className="text-sky-300 font-bold hover:text-purple-300"> WING Lab</Link> and building a custom current sensor for
+            <Link href="https://www.bruinformula.com/" target="_blank" className="text-sky-300 font-bold hover:text-purple-300"> Bruin Formula Racing</Link>.
             Outside of pure engineering, 
             I also serve as the Director of Recruitment for 
             <Link href="https://bruinstrategy.org/" target="_blank" className="text-sky-300 font-bold hover:text-purple-300"> Bruin Strategy Network</Link>.

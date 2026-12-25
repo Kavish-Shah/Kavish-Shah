@@ -36,7 +36,7 @@ const GalleryTile = ({
 }) => {
   return (
     <div 
-      className={`relative rounded-3xl overflow-hidden cursor-pointer group border border-slate-800/80 transition-all duration-300 hover:border-cyan-500/30 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] ${spanClass}`}
+      className={`relative h-[220px] md:h-auto rounded-3xl overflow-hidden cursor-pointer group border border-slate-800/80 transition-all duration-300 hover:border-cyan-500/30 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] ${spanClass}`}
       onClick={() => openLightbox(src, caption)}
     >
       <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">
@@ -73,7 +73,9 @@ export default function BentoGrid() {
   const stackImages: StackImage[] = [
     { id: 1, src: "/sample1.jpg", caption: "Lassen Peak, Lassen NP" },
     { id: 14, src: "/Santa Barbara Dusk.jpeg", caption: "Santa Barbara Dusk" },
+    { id: 18, src: "/sample18.jpg", caption: "Pebble Beach Coastline" },
     { id: 2, src: "/sample2.jpg", caption: "Lake Manzanita, Lassen NP" },
+    { id: 17, src: "/sample17.jpg", caption: "Pebble Beach Rocks" },
     { id: 3, src: "/sample3.jpg", caption: "Bumpass Hell, Lassen NP" },
     { id: 4, src: "/sample4.jpg", caption: "Kings Creek, Lassen NP" },
     { id: 5, src: "/sample5.jpg", caption: "Emerald Lake, Lassen NP" },
@@ -125,7 +127,7 @@ export default function BentoGrid() {
 
   return (
     <div className="w-full max-w-6xl mx-auto p-4 md:p-6 select-none">
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[220px] grid-rows-[140px_140px] lg:grid-rows-[140px]">
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 md:auto-rows-[220px] md:grid-rows-[140px_140px] lg:grid-rows-[140px]">
         
         {/* Welcome Card */}
         <div className="bg-slate-900/40 backdrop-blur-md border border-slate-800/80 rounded-3xl p-5 transition-all duration-300 hover:border-cyan-500/20 hover:shadow-[0_0_30px_rgba(6,182,212,0.08)] flex flex-col justify-between md:col-span-2 md:row-span-1 group">
@@ -202,7 +204,7 @@ export default function BentoGrid() {
                 I've been playing tennis since childhood and am an avid fan of the sport. I competed on the Varsity team throughout high school as the top singles player.
               </p>
               <p className="text-xs md:text-sm font-quicksand text-gray-300 leading-relaxed mt-3">
-                Beyond singles tennis, I love fast-paced doubles, badminton, table tennis, and recently picked up pickleball. At UCLA, I look forward to joining racket sport clubs!
+                Beyond singles tennis, I love fast-paced doubles, badminton, table tennis, and recently picked up pickleball. This quarter at UCLA, I'm playing intramural badminton!
               </p>
             </div>
           </div>
@@ -236,7 +238,7 @@ export default function BentoGrid() {
             </span>
           </div>
 
-          <div className="relative flex-1 w-full flex items-center justify-center min-h-[200px] md:min-h-0">
+          <div className="relative flex-1 w-full flex items-center justify-center min-h-[300px] md:min-h-0">
             {getStackSlice().map((item) => {
               let transformClass = "";
               let zIndexClass = "";
@@ -358,9 +360,9 @@ export default function BentoGrid() {
         />
 
         <GalleryTile 
-          src="/sample16.jpeg" 
-          alt="Alpine Lake Vista" 
-          caption="Big Bear Lake"
+          src="/sample19.jpg" 
+          alt="Pebble Beach" 
+          caption="Pebble Beach"
           openLightbox={openLightbox}
         />
 
