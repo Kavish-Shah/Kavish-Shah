@@ -13,6 +13,7 @@ type ProjectData = {
     technologies: string[];
     image?: string;
     images?: string[];
+    mediaNotes?: Record<string, string>;
 };
 
 export default function Project() {
@@ -75,6 +76,23 @@ export default function Project() {
 
     const hardwareProjects: ProjectData[] = [
         {
+            title: "Real-Time FPGA Audio Spectrum Analyzer",
+            link: "https://github.com/Kavish-Shah/audio-dsp-fpga",
+            description: "Built an audio spectrum analyzer entirely in FPGA logic, with no processor, that streams music over USB and draws its frequencies live on an HDMI display.",
+            bullets: [
+                "Designed a 512-point fixed-point FFT in SystemVerilog on a Tang Nano 20K that processes each frame in 0.26 ms using only 4 hardware multipliers.",
+                "Streamed audio from a laptop over a 1 Mbaud USB serial link and drew 64 live frequency bars at 640×480, updating about 82 times a second.",
+                "Connected the 27 MHz audio and 25.2 MHz video clock domains safely with a Gray-code asynchronous FIFO.",
+                "Verified the design bit-exact against a Python golden model with 14 cocotb tests, and met timing on all clocks using 11% of the FPGA's logic."
+            ],
+            technologies: ["SystemVerilog", "FPGA", "Digital Signal Processing", "FFT", "HDMI", "Python", "cocotb"],
+            images: [
+                "/fpga-spectrum-live.jpg",
+                "/fpga-test-bars.jpg",
+                "/fpga-color-bars.jpg"
+            ]
+        },
+        {
             title: "BMES Pulse Oximeter",
             description: "Designed and fabricated a pulse oximeter, from KiCAD schematics and signal filtering to embedded software and a 3D-printed enclosure.",
             bullets: [
@@ -123,10 +141,14 @@ export default function Project() {
             ],
             technologies: ["Arduino", "C++", "SolidWorks", "3D Printing", "Laser Cutting", "Sensor Integration"],
             images: [
+                "/rover-cover.jpg",
+                "/rover-course.mp4",
                 "/rover-wiring.jpg",
                 "/rover-motor-driver.jpg",
-                "/rover-workspace.jpg"
-            ]
+                "/rover-workspace.jpg",
+                "/rover-circuit.png"
+            ],
+            mediaNotes: { "/rover-course.mp4": "8x speed" }
         },
         {
             title: "Smart Plant Watering System",
@@ -204,6 +226,7 @@ export default function Project() {
                         key={project.title}
                         image={project.image}
                         images={project.images}
+                        mediaNotes={project.mediaNotes}
                         title={
                             project.link ? (
                                 <Link 

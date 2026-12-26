@@ -8,6 +8,7 @@ import { ChevronDown, ExternalLink, Sparkles, Download, X } from "lucide-react";
 type ProjectBoxProps = {
     image?: string;
     images?: string[];
+    mediaNotes?: Record<string, string>; // short note for an item in images, e.g. "8x speed"
     title: React.ReactNode;
     description: string;
     technologies: string[];
@@ -68,7 +69,7 @@ function StackVideo({ src, active, label }: { src: string; active: boolean; labe
     );
 }
 
-export default function Box({ image, images, title, description, technologies, bullets }: ProjectBoxProps) {
+export default function Box({ image, images, mediaNotes, title, description, technologies, bullets }: ProjectBoxProps) {
     const [isExpanded, setIsExpanded] = useState(false);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isAnimating, setIsAnimating] = useState(false);
@@ -137,6 +138,7 @@ export default function Box({ image, images, title, description, technologies, b
             <div className="absolute top-4 left-4 right-4 flex items-center justify-between text-white z-50">
                 <div className="font-quicksand font-bold text-sm text-gray-300">
                     {isVideo(lightboxImage) ? "Project Video Viewer" : "Project Image Viewer"}
+                    {mediaNotes?.[lightboxImage] && ` · ${mediaNotes[lightboxImage]}`}
                 </div>
                 <div className="flex items-center gap-3">
                     <a 
@@ -268,6 +270,7 @@ export default function Box({ image, images, title, description, technologies, b
                                         {/* Pagination indicator */}
                                         <div className="text-center font-quicksand font-bold text-[9px] text-gray-400 pt-1.5 leading-none select-none">
                                             {item.index + 1} / {images.length}
+                                            {mediaNotes?.[item.src] && ` · ${mediaNotes[item.src]}`}
                                         </div>
                                     </div>
                                 </div>
