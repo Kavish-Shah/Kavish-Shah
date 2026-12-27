@@ -141,12 +141,13 @@ export default function Project() {
             ],
             technologies: ["Arduino", "C++", "SolidWorks", "3D Printing", "Laser Cutting", "Sensor Integration"],
             images: [
-                "/rover-cover.jpg",
+                "/rover-claw.jpg",
                 "/rover-course.mp4",
                 "/rover-wiring.jpg",
                 "/rover-motor-driver.jpg",
                 "/rover-workspace.jpg",
-                "/rover-circuit.png"
+                "/rover-circuit.png",
+                "/rover-team.jpg"
             ],
             mediaNotes: { "/rover-course.mp4": "8x speed" }
         },
