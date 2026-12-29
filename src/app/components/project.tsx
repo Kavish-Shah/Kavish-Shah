@@ -14,6 +14,7 @@ type ProjectData = {
     image?: string;
     images?: string[];
     mediaNotes?: Record<string, string>;
+    videosWithSound?: string[];
 };
 
 export default function Project() {
@@ -88,9 +89,11 @@ export default function Project() {
             technologies: ["SystemVerilog", "FPGA", "Digital Signal Processing", "FFT", "HDMI", "Python", "cocotb"],
             images: [
                 "/fpga-spectrum-live.jpg",
+                "/fpga-demo.mp4",
                 "/fpga-test-bars.jpg",
                 "/fpga-color-bars.jpg"
-            ]
+            ],
+            videosWithSound: ["/fpga-demo.mp4"]
         },
         {
             title: "BMES Pulse Oximeter",
@@ -228,6 +231,7 @@ export default function Project() {
                         image={project.image}
                         images={project.images}
                         mediaNotes={project.mediaNotes}
+                        videosWithSound={project.videosWithSound}
                         title={
                             project.link ? (
                                 <Link 

@@ -3,12 +3,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { ChevronDown, ExternalLink, Sparkles, Download, X } from "lucide-react";
+import { ChevronDown, ExternalLink, Sparkles, Download, Volume2, VolumeX, X } from "lucide-react";
 
 type ProjectBoxProps = {
     image?: string;
     images?: string[];
     mediaNotes?: Record<string, string>; // short note for an item in images, e.g. "8x speed"
+    videosWithSound?: string[]; // videos in images that have a sound track; the others stay silent
     title: React.ReactNode;
     description: string;
     technologies: string[];
@@ -22,9 +23,15 @@ const posterFor = (src: string) => src.replace(/\.mp4$/i, "-poster.jpg");
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
-// Silent looping clip that only plays while it is the top card and on screen
-function StackVideo({ src, active, label }: { src: string; active: boolean; label: string }) {
+// Turns off the sound of the card that is playing any, so that two never play at once
+let silenceCard: (() => void) | null = null;
+
+// Looping clip that only plays while it is the top card and on screen. It starts
+// silent; clips with sound get a button that turns it on until the card leaves.
+function StackVideo({ src, active, leaving, hasSound, label }: { src: string; active: boolean; leaving: boolean; hasSound: boolean; label: string }) {
     const videoRef = useRef<HTMLVideoElement>(null);
+    const silenceRef = useRef<(() => void) | null>(null);
+    const [soundOn, setSoundOn] = useState(false);
 
     useEffect(() => {
         const video = videoRef.current;
@@ -33,15 +40,25 @@ function StackVideo({ src, active, label }: { src: string; active: boolean; labe
         const motion = window.matchMedia(REDUCED_MOTION);
         let onScreen = false;
         const update = () => {
-            if (onScreen && !motion.matches) {
-                video.muted = true;
+            const playingSound = silenceCard !== null && silenceCard === silenceRef.current;
+            if (onScreen && (playingSound || !motion.matches)) {
+                if (!playingSound) video.muted = true;
                 video.play().catch(() => {}); // the poster stays up if the browser blocks playback
             } else {
                 video.pause();
             }
         };
+        const silence = () => {
+            if (silenceCard !== silence) return;
+            silenceCard = null;
+            video.muted = true;
+            setSoundOn(false);
+            update();
+        };
+        silenceRef.current = silence;
         const observer = new IntersectionObserver(([entry]) => {
             onScreen = entry.isIntersecting;
+            if (!onScreen) silence();
             update();
         }, { threshold: 0.25 });
 
@@ -50,26 +67,122 @@ function StackVideo({ src, active, label }: { src: string; active: boolean; labe
         return () => {
             observer.disconnect();
             motion.removeEventListener("change", update);
+            silence();
+            silenceRef.current = null;
             video.pause();
         };
     }, [active]);
 
+    // Go quiet as soon as the card starts to slide away
+    useEffect(() => {
+        if (leaving) silenceRef.current?.();
+    }, [leaving]);
+
+    const toggleSound = (e: React.MouseEvent) => {
+        e.stopPropagation(); // a click on the card itself moves to the next item
+        const video = videoRef.current;
+        const silence = silenceRef.current;
+        if (!video || !silence) return;
+        if (soundOn) {
+            silence();
+            return;
+        }
+        silenceCard?.();
+        silenceCard = silence;
+        video.muted = false;
+        setSoundOn(true);
+        video.play().catch((error) => {
+            if (error?.name === "NotAllowedError") silence();
+        });
+    };
+
     return (
+        <>
+            <video
+                ref={videoRef}
+                src={src}
+                poster={posterFor(src)}
+                aria-label={label}
+                muted
+                loop
+                playsInline
+                preload="none"
+                className="absolute inset-0 w-full h-full object-cover"
+            />
+            {hasSound && active && (
+                <button
+                    type="button"
+                    onClick={toggleSound}
+                    className="absolute top-1.5 left-1.5 p-1.5 bg-black/75 hover:bg-black/90 text-white rounded-full border border-slate-800 transition-colors z-40 shadow-md focus-visible:outline-2 focus-visible:outline-cyan-300"
+                    aria-label={soundOn ? "Turn sound off" : "Turn sound on"}
+                    title={soundOn ? "Turn sound off" : "Turn sound on"}
+                >
+                    {soundOn ? <Volume2 className="w-3.5 h-3.5 text-cyan-400" /> : <VolumeX className="w-3.5 h-3.5 text-cyan-400" />}
+                </button>
+            )}
+        </>
+    );
+}
+
+// Full-screen player. Clips with sound start with it on, or silent if the browser blocks that.
+function ViewerVideo({ src, hasSound }: { src: string; hasSound: boolean }) {
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [muted, setMuted] = useState(!hasSound);
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video || !hasSound) return;
+        let closed = false;
+        if (!window.matchMedia(REDUCED_MOTION).matches) {
+            video.play().catch((error) => {
+                if (closed || error?.name !== "NotAllowedError") return;
+                video.muted = true;
+                video.play().catch(() => {});
+            });
+        }
+        return () => {
+            closed = true;
+            video.pause();
+        };
+    }, [hasSound]);
+
+    const player = (
         <video
             ref={videoRef}
             src={src}
             poster={posterFor(src)}
-            aria-label={label}
-            muted
+            aria-label="Project gallery video"
+            onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
+            controls
+            autoPlay={!hasSound && !window.matchMedia(REDUCED_MOTION).matches}
+            muted={muted}
             loop
             playsInline
-            preload="none"
-            className="absolute inset-0 w-full h-full object-cover"
+            className={`max-w-full rounded-2xl ${hasSound ? "max-h-[70vh]" : "max-h-full"}`}
         />
+    );
+    if (!hasSound) return player;
+
+    // The browser hides its own controls during playback, so this one always shows
+    return (
+        <div className="relative">
+            {player}
+            <button
+                type="button"
+                onClick={() => {
+                    if (videoRef.current) videoRef.current.muted = !muted;
+                }}
+                className="absolute top-3 left-3 p-2 bg-black/75 hover:bg-black/90 text-white rounded-full border border-slate-800 transition-colors shadow-md focus-visible:outline-2 focus-visible:outline-cyan-300"
+                aria-label={muted ? "Turn sound on" : "Turn sound off"}
+                title={muted ? "Turn sound on" : "Turn sound off"}
+            >
+                {muted ? <VolumeX className="w-5 h-5 text-cyan-400" /> : <Volume2 className="w-5 h-5 text-cyan-400" />}
+            </button>
+        </div>
     );
 }
 
-export default function Box({ image, images, mediaNotes, title, description, technologies, bullets }: ProjectBoxProps) {
+export default function Box({ image, images, mediaNotes, videosWithSound, title, description, technologies, bullets }: ProjectBoxProps) {
     const [isExpanded, setIsExpanded] = useState(false);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isAnimating, setIsAnimating] = useState(false);
@@ -168,16 +281,9 @@ export default function Box({ image, images, mediaNotes, title, description, tec
                 onClick={(e) => e.stopPropagation()}
             >
                 {isVideo(lightboxImage) ? (
-                    <video
+                    <ViewerVideo
                         src={lightboxImage}
-                        poster={posterFor(lightboxImage)}
-                        aria-label="Project gallery video"
-                        controls
-                        autoPlay={!window.matchMedia(REDUCED_MOTION).matches}
-                        muted
-                        loop
-                        playsInline
-                        className="max-w-full max-h-full rounded-2xl"
+                        hasSound={!!videosWithSound?.includes(lightboxImage)}
                     />
                 ) : (
                     <Image
@@ -241,6 +347,8 @@ export default function Box({ image, images, mediaNotes, title, description, tec
                                                 <StackVideo
                                                     src={item.src}
                                                     active={item.level === 0 && !lightboxImage}
+                                                    leaving={item.level === 0 && isAnimating}
+                                                    hasSound={!!videosWithSound?.includes(item.src)}
                                                     label={`Project video ${item.index + 1}`}
                                                 />
                                             ) : (
@@ -258,6 +366,7 @@ export default function Box({ image, images, mediaNotes, title, description, tec
                                                 <button
                                                     onClick={(e) => {
                                                         e.stopPropagation();
+                                                        silenceCard?.();
                                                         setLightboxImage(item.src);
                                                     }}
                                                     className="absolute top-1.5 right-1.5 p-1 bg-black/75 hover:bg-black/90 text-white rounded-full border border-slate-800 transition-colors z-40 shadow-md"
